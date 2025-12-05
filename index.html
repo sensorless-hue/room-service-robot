@@ -7,995 +7,296 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --bg-primary: #09090b;
-            --bg-secondary: #18181b;
-            --bg-card: #1f1f23;
-            --bg-card-hover: #27272a;
-            --bg-elevated: #2a2a2e;
-            --accent: #6366f1;
-            --accent-light: #818cf8;
-            --accent-glow: rgba(99, 102, 241, 0.35);
-            --accent-secondary: #a5b4fc;
-            --text-primary: #fafafa;
-            --text-secondary: #a1a1aa;
-            --text-muted: #71717a;
-            --success: #22c55e;
-            --success-light: #4ade80;
-            --success-glow: rgba(34, 197, 94, 0.35);
-            --warning: #f59e0b;
-            --warning-glow: rgba(245, 158, 11, 0.35);
-            --error: #ef4444;
-            --error-glow: rgba(239, 68, 68, 0.35);
-            --info: #3b82f6;
-            --info-glow: rgba(59, 130, 246, 0.35);
-            --border: #27272a;
-            --border-light: #3f3f46;
-            --gradient-start: #6366f1;
-            --gradient-end: #8b5cf6;
+            --bg-primary: #09090b; --bg-secondary: #18181b; --bg-card: #1f1f23;
+            --accent: #6366f1; --accent-light: #818cf8; --accent-glow: rgba(99, 102, 241, 0.35);
+            --text-primary: #fafafa; --text-secondary: #a1a1aa; --text-muted: #71717a;
+            --success: #22c55e; --success-glow: rgba(34, 197, 94, 0.35);
+            --warning: #f59e0b; --error: #ef4444; --info: #3b82f6;
+            --border: #27272a; --gradient-start: #6366f1; --gradient-end: #8b5cf6;
         }
-
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            min-height: 100vh;
-            min-height: 100dvh;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            background: var(--bg-primary); color: var(--text-primary);
+            min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased;
         }
-
-        /* Animated background */
         .bg-gradient {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
-                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-                var(--bg-primary);
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+                        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                        var(--bg-primary);
             z-index: -1;
         }
-
-        .container {
-            max-width: 440px;
-            margin: 0 auto;
-            padding: 16px 20px;
-            min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Header */
-        header {
-            text-align: center;
-            padding: 24px 0 16px;
-        }
-
+        .container { max-width: 440px; margin: 0 auto; padding: 16px 20px; min-height: 100vh; display: flex; flex-direction: column; }
+        header { text-align: center; padding: 24px 0 16px; }
         .logo {
-            width: 72px;
-            height: 72px;
+            width: 72px; height: 72px;
             background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 14px;
-            box-shadow: 0 8px 32px var(--accent-glow);
-            position: relative;
+            border-radius: 20px; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 14px; box-shadow: 0 8px 32px var(--accent-glow); position: relative;
         }
-
         .logo::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: 22px;
+            content: ''; position: absolute; inset: -2px; border-radius: 22px;
             background: linear-gradient(135deg, var(--accent-light), var(--gradient-end));
-            z-index: -1;
-            opacity: 0.5;
-            filter: blur(8px);
+            z-index: -1; opacity: 0.5; filter: blur(8px);
         }
-
-        .logo svg {
-            width: 40px;
-            height: 40px;
-            fill: white;
-        }
-
-        h1 {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 4px;
-            letter-spacing: -0.3px;
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 14px;
-            font-weight: 400;
-        }
-
-        /* Status Card */
+        .logo svg { width: 40px; height: 40px; fill: white; }
+        h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+        .subtitle { color: var(--text-muted); font-size: 14px; }
         .status-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 20px;
-            margin: 16px 0;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .status-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--border);
-            transition: background 0.3s ease;
-        }
-
-        .status-card.sent::before {
-            background: linear-gradient(90deg, var(--warning), var(--warning));
-        }
-
-        .status-card.accepted::before {
-            background: linear-gradient(90deg, var(--info), var(--accent));
-        }
-
-        .status-card.planning::before {
-            background: linear-gradient(90deg, var(--accent), var(--gradient-end));
-        }
-
-        .status-card.moving::before {
-            background: linear-gradient(90deg, var(--accent), var(--success));
-            animation: gradientMove 2s ease infinite;
-        }
-
-        .status-card.arrived::before {
-            background: linear-gradient(90deg, var(--success), var(--success-light));
-        }
-
-        @keyframes gradientMove {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .status-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 12px;
-        }
-
-        .status-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: var(--bg-secondary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 20px; margin: 16px 0; position: relative; overflow: hidden;
             transition: all 0.3s ease;
         }
-
-        .status-icon svg {
-            width: 24px;
-            height: 24px;
-            fill: var(--text-muted);
-            transition: fill 0.3s ease;
+        .status-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: var(--border); transition: background 0.3s ease;
         }
-
-        .status-icon.sent {
-            background: rgba(245, 158, 11, 0.15);
+        .status-card.sent::before { background: var(--warning); }
+        .status-card.accepted::before { background: linear-gradient(90deg, var(--info), var(--accent)); }
+        .status-card.planning::before { background: var(--accent); }
+        .status-card.moving::before { background: linear-gradient(90deg, var(--accent), var(--success)); }
+        .status-card.arrived::before { background: var(--success); }
+        .status-header { display: flex; align-items: center; gap: 14px; }
+        .status-icon {
+            width: 48px; height: 48px; border-radius: 14px; background: var(--bg-secondary);
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
+        .status-icon svg { width: 24px; height: 24px; fill: var(--text-muted); }
+        .status-icon.sent { background: rgba(245, 158, 11, 0.15); }
         .status-icon.sent svg { fill: var(--warning); }
-
-        .status-icon.accepted {
-            background: rgba(59, 130, 246, 0.15);
-        }
+        .status-icon.accepted { background: rgba(59, 130, 246, 0.15); }
         .status-icon.accepted svg { fill: var(--info); }
-
-        .status-icon.planning {
-            background: rgba(99, 102, 241, 0.15);
-            animation: pulse 1.5s ease-in-out infinite;
-        }
+        .status-icon.planning { background: rgba(99, 102, 241, 0.15); animation: pulse 1.5s infinite; }
         .status-icon.planning svg { fill: var(--accent); }
-
-        .status-icon.moving {
-            background: rgba(99, 102, 241, 0.15);
-            animation: pulse 1s ease-in-out infinite;
-        }
+        .status-icon.moving { background: rgba(99, 102, 241, 0.15); animation: pulse 1s infinite; }
         .status-icon.moving svg { fill: var(--accent); }
-
-        .status-icon.arrived {
-            background: rgba(34, 197, 94, 0.15);
-        }
+        .status-icon.arrived { background: rgba(34, 197, 94, 0.15); }
         .status-icon.arrived svg { fill: var(--success); }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .status-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .status-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 2px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .status-badge {
-            font-size: 10px;
-            font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .status-badge.pending {
-            background: rgba(245, 158, 11, 0.2);
-            color: var(--warning);
-        }
-
-        .status-badge.approved {
-            background: rgba(34, 197, 94, 0.2);
-            color: var(--success);
-        }
-
-        .status-detail {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .status-detail .item-name {
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        /* Distance Display */
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .status-info { flex: 1; }
+        .status-title { font-size: 16px; font-weight: 600; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; }
+        .status-detail { font-size: 13px; color: var(--text-muted); }
+        .status-detail .item-name { color: var(--text-secondary); font-weight: 500; }
+        .status-badge { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
+        .status-badge.pending { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .status-badge.approved { background: rgba(34, 197, 94, 0.2); color: var(--success); }
         .distance-display {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px;
-            background: var(--bg-secondary);
-            border-radius: 14px;
-            margin-top: 12px;
+            display: none; align-items: center; justify-content: space-between;
+            padding: 16px; background: var(--bg-secondary); border-radius: 14px; margin-top: 12px;
         }
-
-        .distance-display.visible {
-            display: flex;
-        }
-
-        .distance-label {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .distance-value {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--accent-light);
-            line-height: 1;
-        }
-
-        .distance-value span {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-muted);
-            margin-left: 4px;
-        }
-
-        /* Progress Bar */
-        .progress-container {
-            margin-top: 12px;
-            display: none;
-        }
-
-        .progress-container.visible {
-            display: block;
-        }
-
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .progress-bar {
-            height: 6px;
-            background: var(--bg-secondary);
-            border-radius: 3px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--gradient-start), var(--success));
-            border-radius: 3px;
-            transition: width 0.5s ease;
-            position: relative;
-        }
-
-        .progress-fill::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            animation: shimmer 1.5s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        /* Order Timeline */
-        .order-timeline {
-            display: none;
-            padding: 12px 0;
-        }
-
-        .order-timeline.visible {
-            display: block;
-        }
-
-        .timeline-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 8px 0;
-            opacity: 0.4;
-            transition: opacity 0.3s ease;
-        }
-
-        .timeline-item.active {
-            opacity: 1;
-        }
-
-        .timeline-item.completed {
-            opacity: 0.7;
-        }
-
+        .distance-display.visible { display: flex; }
+        .distance-label { font-size: 13px; color: var(--text-muted); }
+        .distance-value { font-size: 28px; font-weight: 700; color: var(--accent-light); }
+        .distance-value span { font-size: 14px; color: var(--text-muted); margin-left: 4px; }
+        .progress-container { margin-top: 12px; display: none; }
+        .progress-container.visible { display: block; }
+        .progress-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: var(--text-muted); }
+        .progress-bar { height: 6px; background: var(--bg-secondary); border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gradient-start), var(--success)); border-radius: 3px; transition: width 0.5s ease; }
+        .order-timeline { display: none; padding: 12px 0 0; }
+        .order-timeline.visible { display: block; }
+        .timeline-item { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; opacity: 0.4; }
+        .timeline-item.active { opacity: 1; }
+        .timeline-item.completed { opacity: 0.7; }
         .timeline-dot {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: var(--bg-secondary);
-            border: 2px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            position: relative;
+            width: 24px; height: 24px; border-radius: 50%; background: var(--bg-secondary);
+            border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-
-        .timeline-item.active .timeline-dot {
-            border-color: var(--accent);
-            background: rgba(99, 102, 241, 0.2);
-        }
-
-        .timeline-item.completed .timeline-dot {
-            border-color: var(--success);
-            background: var(--success);
-        }
-
-        .timeline-item.completed .timeline-dot::after {
-            content: '✓';
-            color: white;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .timeline-content {
-            flex: 1;
-            padding-top: 2px;
-        }
-
-        .timeline-title {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
-        .timeline-item.active .timeline-title {
-            color: var(--text-primary);
-        }
-
-        .timeline-time {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* Section Title */
-        .section-title {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 12px;
-            padding-left: 2px;
-        }
-
-        /* Item Grid */
-        .items-section {
-            flex: 1;
-        }
-
-        .items-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
+        .timeline-item.active .timeline-dot { border-color: var(--accent); background: rgba(99, 102, 241, 0.2); }
+        .timeline-item.completed .timeline-dot { border-color: var(--success); background: var(--success); }
+        .timeline-item.completed .timeline-dot::after { content: '✓'; color: white; font-size: 12px; font-weight: bold; }
+        .timeline-content { flex: 1; padding-top: 2px; }
+        .timeline-title { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+        .timeline-item.active .timeline-title { color: var(--text-primary); }
+        .timeline-time { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .section-title { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+        .items-section { flex: 1; }
+        .items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
         .item-card {
-            background: var(--bg-card);
-            border: 2px solid var(--border);
-            border-radius: 16px;
-            padding: 18px 14px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            position: relative;
-            overflow: hidden;
+            background: var(--bg-card); border: 2px solid var(--border); border-radius: 16px;
+            padding: 18px 14px; text-align: center; cursor: pointer; transition: all 0.2s ease; position: relative;
         }
-
-        .item-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), transparent);
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .item-card:hover {
-            border-color: var(--border-light);
-            transform: translateY(-2px);
-        }
-
-        .item-card:hover::before {
-            opacity: 1;
-        }
-
-        .item-card:active {
-            transform: translateY(0);
-        }
-
+        .item-card:hover { border-color: #3f3f46; transform: translateY(-2px); }
         .item-card.selected {
             border-color: var(--accent);
             background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), var(--bg-card));
             box-shadow: 0 4px 24px var(--accent-glow);
         }
-
-        .item-card.selected::before {
-            opacity: 1;
-        }
-
         .item-check {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            width: 22px;
-            height: 22px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transform: scale(0.5);
-            transition: all 0.2s ease;
+            position: absolute; top: 8px; right: 8px; width: 22px; height: 22px;
+            background: var(--accent); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0.5); transition: all 0.2s ease;
         }
-
-        .item-card.selected .item-check {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .item-check svg {
-            width: 14px;
-            height: 14px;
-            fill: white;
-        }
-
-        .item-card.disabled {
-            opacity: 0.4;
-            pointer-events: none;
-        }
-
-        .item-icon {
-            font-size: 32px;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .item-name {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        /* Action Buttons */
-        .actions {
-            margin-top: auto;
-            padding-bottom: 8px;
-        }
-
+        .item-card.selected .item-check { opacity: 1; transform: scale(1); }
+        .item-check svg { width: 14px; height: 14px; fill: white; }
+        .item-card.disabled { opacity: 0.4; pointer-events: none; }
+        .item-icon { font-size: 32px; margin-bottom: 8px; display: block; }
+        .item-name { font-size: 13px; font-weight: 600; }
+        .actions { margin-top: auto; padding-bottom: 8px; }
         .action-button {
-            width: 100%;
-            padding: 16px 24px;
-            border: none;
-            border-radius: 14px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            position: relative;
-            overflow: hidden;
+            width: 100%; padding: 16px 24px; border: none; border-radius: 14px;
+            font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
         }
-
         .action-button.primary {
             background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            color: white;
-            box-shadow: 0 4px 20px var(--accent-glow);
+            color: white; box-shadow: 0 4px 20px var(--accent-glow);
         }
-
-        .action-button.primary::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .action-button.primary:hover:not(:disabled)::before {
-            opacity: 1;
-        }
-
-        .action-button.primary:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px var(--accent-glow);
-        }
-
-        .action-button.primary:active:not(:disabled) {
-            transform: translateY(0);
-        }
-
-        .action-button:disabled {
-            background: var(--bg-card);
-            color: var(--text-muted);
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-
-        .action-button.secondary {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            margin-top: 10px;
-        }
-
-        .action-button.secondary:hover {
-            border-color: var(--error);
-            color: var(--error);
-            background: rgba(239, 68, 68, 0.1);
-        }
-
-        .action-button svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        /* Loading spinner */
-        .spinner {
-            width: 20px;
-            height: 20px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-top-color: white;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Arrived Celebration */
-        .arrived-section {
-            display: none;
-            text-align: center;
-            padding: 32px 20px;
-            animation: fadeInUp 0.5s ease;
-        }
-
-        .arrived-section.visible {
-            display: block;
-        }
-
-        @keyframes fadeInUp {
-            from { 
-                opacity: 0; 
-                transform: translateY(20px); 
-            }
-            to { 
-                opacity: 1; 
-                transform: translateY(0); 
-            }
-        }
-
+        .action-button.primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
+        .action-button:disabled { background: var(--bg-card); color: var(--text-muted); cursor: not-allowed; box-shadow: none; }
+        .action-button.secondary { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); margin-top: 10px; }
+        .action-button.secondary:hover { border-color: var(--error); color: var(--error); }
+        .action-button svg { width: 20px; height: 20px; fill: currentColor; }
+        .spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .arrived-section { display: none; text-align: center; padding: 32px 20px; }
+        .arrived-section.visible { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         .arrived-icon-wrapper {
-            width: 100px;
-            height: 100px;
+            width: 100px; height: 100px;
             background: linear-gradient(135deg, var(--success), #16a34a);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            box-shadow: 0 8px 40px var(--success-glow);
-            animation: celebrateBounce 0.6s ease;
-            position: relative;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px; box-shadow: 0 8px 40px var(--success-glow); animation: bounce 0.6s ease;
         }
-
-        .arrived-icon-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--success-light), var(--success));
-            z-index: -1;
-            opacity: 0.4;
-            filter: blur(12px);
-        }
-
-        @keyframes celebrateBounce {
-            0%, 100% { transform: scale(1); }
-            30% { transform: scale(1.15); }
-            60% { transform: scale(0.95); }
-        }
-
-        .arrived-icon-wrapper svg {
-            width: 50px;
-            height: 50px;
-            fill: white;
-        }
-
-        .arrived-title {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .arrived-subtitle {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 24px;
-        }
-
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.15); } 60% { transform: scale(0.95); } }
+        .arrived-icon-wrapper svg { width: 50px; height: 50px; fill: white; }
+        .arrived-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+        .arrived-subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
         .arrived-item-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 12px 20px;
-            font-size: 15px;
-            font-weight: 500;
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px 20px; font-size: 15px; font-weight: 500;
         }
-
-        .arrived-item-badge .item-emoji {
-            font-size: 24px;
-        }
-
-        /* Connection Status */
+        .arrived-item-badge .item-emoji { font-size: 24px; }
         .connection-status {
-            text-align: center;
-            padding: 12px;
-            font-size: 11px;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+            text-align: center; padding: 12px; font-size: 11px; color: var(--text-muted);
+            display: flex; align-items: center; justify-content: center; gap: 6px;
         }
-
-        .connection-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--success);
-        }
-
-        .connection-dot.disconnected {
-            background: var(--error);
-            animation: none;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 12px 20px 20px;
-            color: var(--text-muted);
-            font-size: 11px;
-        }
-
-        footer a {
-            color: var(--accent-secondary);
-            text-decoration: none;
-        }
-
-        /* Responsive */
+        .connection-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+        .connection-dot.disconnected { background: var(--error); }
+        footer { text-align: center; padding: 12px 20px 20px; color: var(--text-muted); font-size: 11px; }
+        footer a { color: var(--accent-light); text-decoration: none; }
+        .hidden { display: none !important; }
         @media (max-width: 380px) {
-            .container {
-                padding: 12px 16px;
-            }
-            
-            .items-grid {
-                gap: 8px;
-            }
-
-            .item-card {
-                padding: 14px 10px;
-            }
-
-            .item-icon {
-                font-size: 26px;
-            }
-
-            .item-name {
-                font-size: 12px;
-            }
-
-            .distance-value {
-                font-size: 24px;
-            }
-        }
-
-        /* Utility Classes */
-        .hidden {
-            display: none !important;
+            .container { padding: 12px 16px; }
+            .items-grid { gap: 8px; }
+            .item-card { padding: 14px 10px; }
+            .item-icon { font-size: 26px; }
+            .item-name { font-size: 12px; }
         }
     </style>
 </head>
 <body>
     <div class="bg-gradient"></div>
-    
     <div class="container">
         <header>
             <div class="logo">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
             </div>
             <h1>Room Service Robot</h1>
             <p class="subtitle">Select an item and we'll bring it to you</p>
         </header>
 
-        <!-- Status Card -->
         <div class="status-card" id="statusCard">
             <div class="status-header">
                 <div class="status-icon" id="statusIcon">
-                    <svg viewBox="0 0 24 24" id="statusSvg">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24" id="statusSvg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
                 </div>
                 <div class="status-info">
-                    <div class="status-title" id="statusTitle">
-                        Ready to serve
-                    </div>
+                    <div class="status-title" id="statusTitle">Ready to serve</div>
                     <div class="status-detail" id="statusDetail">Select an item below to get started</div>
                 </div>
             </div>
-
-            <!-- Distance Display -->
             <div class="distance-display" id="distanceDisplay">
                 <div class="distance-label">Distance to you</div>
                 <div class="distance-value"><span id="distanceValue">0.0</span><span>m</span></div>
             </div>
-
-            <!-- Progress Bar -->
             <div class="progress-container" id="progressContainer">
-                <div class="progress-info">
-                    <span>En route</span>
-                    <span id="progressPercent">0%</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-                </div>
+                <div class="progress-info"><span>En route</span><span id="progressPercent">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
             </div>
-
-            <!-- Order Timeline -->
             <div class="order-timeline" id="orderTimeline">
-                <div class="timeline-item" id="timelineOrderSent">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-title">Order Sent</div>
-                        <div class="timeline-time" id="timeOrderSent">--</div>
-                    </div>
-                </div>
-                <div class="timeline-item" id="timelineAccepted">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-title">Order Accepted</div>
-                        <div class="timeline-time" id="timeAccepted">Waiting for approval...</div>
-                    </div>
-                </div>
-                <div class="timeline-item" id="timelineOnTheWay">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-title">Robot On The Way</div>
-                        <div class="timeline-time" id="timeOnTheWay">--</div>
-                    </div>
-                </div>
-                <div class="timeline-item" id="timelineDelivered">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-title">Delivered</div>
-                        <div class="timeline-time" id="timeDelivered">--</div>
-                    </div>
-                </div>
+                <div class="timeline-item" id="tlSent"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-title">Order Sent</div><div class="timeline-time" id="timeSent">--</div></div></div>
+                <div class="timeline-item" id="tlAccepted"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-title">Order Accepted</div><div class="timeline-time" id="timeAccepted">Waiting...</div></div></div>
+                <div class="timeline-item" id="tlMoving"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-title">Robot On The Way</div><div class="timeline-time" id="timeMoving">--</div></div></div>
+                <div class="timeline-item" id="tlDelivered"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-title">Delivered</div><div class="timeline-time" id="timeDelivered">--</div></div></div>
             </div>
         </div>
 
-        <!-- Items Section -->
         <div class="items-section" id="itemsSection">
             <div class="section-title">What would you like?</div>
-            <div class="items-grid" id="itemsGrid">
+            <div class="items-grid">
                 <div class="item-card" data-item="water" data-emoji="💧">
-                    <div class="item-check">
-                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                    </div>
-                    <span class="item-icon">💧</span>
-                    <span class="item-name">Water</span>
+                    <div class="item-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <span class="item-icon">💧</span><span class="item-name">Water</span>
                 </div>
                 <div class="item-card" data-item="chocolate" data-emoji="🍫">
-                    <div class="item-check">
-                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                    </div>
-                    <span class="item-icon">🍫</span>
-                    <span class="item-name">Chocolate</span>
+                    <div class="item-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <span class="item-icon">🍫</span><span class="item-name">Chocolate</span>
                 </div>
                 <div class="item-card" data-item="towel" data-emoji="🛁">
-                    <div class="item-check">
-                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                    </div>
-                    <span class="item-icon">🛁</span>
-                    <span class="item-name">Towel</span>
+                    <div class="item-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <span class="item-icon">🛁</span><span class="item-name">Towel</span>
                 </div>
                 <div class="item-card" data-item="toothpaste" data-emoji="🪥">
-                    <div class="item-check">
-                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                    </div>
-                    <span class="item-icon">🪥</span>
-                    <span class="item-name">Toothpaste</span>
+                    <div class="item-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <span class="item-icon">🪥</span><span class="item-name">Toothpaste</span>
                 </div>
             </div>
         </div>
 
-        <!-- Arrived Section -->
         <div class="arrived-section" id="arrivedSection">
-            <div class="arrived-icon-wrapper">
-                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </div>
+            <div class="arrived-icon-wrapper"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
             <h2 class="arrived-title">Delivered!</h2>
             <p class="arrived-subtitle">Your order has arrived</p>
-            <div class="arrived-item-badge">
-                <span class="item-emoji" id="arrivedEmoji">💧</span>
-                <span id="arrivedItemName">Water</span>
-            </div>
+            <div class="arrived-item-badge"><span class="item-emoji" id="arrivedEmoji">💧</span><span id="arrivedItemName">Water</span></div>
         </div>
 
-        <!-- Actions -->
         <div class="actions" id="actionsContainer">
             <button class="action-button primary" id="actionButton" disabled>
-                <svg viewBox="0 0 24 24">
-                    <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
                 <span id="buttonText">Select an item</span>
             </button>
-
-            <button class="action-button secondary hidden" id="cancelButton">
-                Cancel Order
-            </button>
-
+            <button class="action-button secondary hidden" id="cancelButton">Cancel Order</button>
             <button class="action-button primary hidden" id="newOrderButton">
                 <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
                 <span>Order Something Else</span>
             </button>
         </div>
 
-        <!-- Connection Status -->
         <div class="connection-status">
             <div class="connection-dot" id="connectionDot"></div>
             <span id="connectionText">Connected</span>
         </div>
-
-        <footer>
-            Powered by <a href="#">OTrymbak</a> • Sensorless Robotics
-        </footer>
+        <footer>Powered by <a href="#">OTrymbak</a> • Sensorless Robotics</footer>
     </div>
 
-    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-    
     <script>
-        // ============================================================
-        // FIREBASE CONFIGURATION - UPDATE THIS WITH YOUR CONFIG
-        // ============================================================
+        // YOUR FIREBASE CONFIG
         const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            apiKey: "AIzaSyD56wwMejc0Eu93C-ZzxkgoHmgCNEpdajo",
+            authDomain: "room-service-robot.firebaseapp.com",
+            databaseURL: "https://room-service-robot-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "room-service-robot",
+            storageBucket: "room-service-robot.firebasestorage.app",
+            messagingSenderId: "86230881068",
+            appId: "1:86230881068:web:b90ff9e3a3dcc1d7415289",
+            measurementId: "G-K9VWC39VKJ"
         };
-        // ============================================================
 
-        // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
         const sessionRef = database.ref('robot-session');
 
-        // Item emoji mapping
-        const itemEmojis = {
-            'water': '💧',
-            'chocolate': '🍫',
-            'towel': '🛁',
-            'toothpaste': '🪥'
-        };
+        const itemEmojis = { 'water': '💧', 'chocolate': '🍫', 'towel': '🛁', 'toothpaste': '🪥' };
+        let selectedItem = null, currentStatus = 'idle', initialDistance = 0, orderTimestamps = {};
 
-        // App State
-        let selectedItem = null;
-        let selectedEmoji = null;
-        let currentStatus = 'idle';
-        let initialDistance = 0;
-        let orderTimestamps = {};
-
-        // DOM Elements
         const el = {
             statusCard: document.getElementById('statusCard'),
             statusIcon: document.getElementById('statusIcon'),
@@ -1011,159 +312,84 @@
             arrivedSection: document.getElementById('arrivedSection'),
             arrivedEmoji: document.getElementById('arrivedEmoji'),
             arrivedItemName: document.getElementById('arrivedItemName'),
-            actionsContainer: document.getElementById('actionsContainer'),
             actionButton: document.getElementById('actionButton'),
             buttonText: document.getElementById('buttonText'),
             cancelButton: document.getElementById('cancelButton'),
             newOrderButton: document.getElementById('newOrderButton'),
             connectionDot: document.getElementById('connectionDot'),
             connectionText: document.getElementById('connectionText'),
-            // Timeline elements
-            timelineOrderSent: document.getElementById('timelineOrderSent'),
-            timelineAccepted: document.getElementById('timelineAccepted'),
-            timelineOnTheWay: document.getElementById('timelineOnTheWay'),
-            timelineDelivered: document.getElementById('timelineDelivered'),
-            timeOrderSent: document.getElementById('timeOrderSent'),
+            tlSent: document.getElementById('tlSent'),
+            tlAccepted: document.getElementById('tlAccepted'),
+            tlMoving: document.getElementById('tlMoving'),
+            tlDelivered: document.getElementById('tlDelivered'),
+            timeSent: document.getElementById('timeSent'),
             timeAccepted: document.getElementById('timeAccepted'),
-            timeOnTheWay: document.getElementById('timeOnTheWay'),
+            timeMoving: document.getElementById('timeMoving'),
             timeDelivered: document.getElementById('timeDelivered')
         };
 
-        // SVG icons
         const icons = {
             idle: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>',
             sent: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>',
             accepted: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>',
-            planning: '<path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h.71C7.37 7.69 9.48 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3s-1.34 3-3 3z"/>',
+            planning: '<path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>',
             moving: '<path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>',
             arrived: '<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>',
             noPerson: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8 0-1.85.63-3.55 1.69-4.9L16.9 18.31C15.55 19.37 13.85 20 12 20zm6.31-3.1L7.1 5.69C8.45 4.63 10.15 4 12 4c4.42 0 8 3.58 8 8 0 1.85-.63 3.55-1.69 4.9z"/>'
         };
 
-        // Format time
-        function formatTime(date) {
-            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        }
+        function formatTime(date) { return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 
-        // Item selection
         document.querySelectorAll('.item-card').forEach(card => {
             card.addEventListener('click', () => {
                 if (currentStatus !== 'idle') return;
-                
                 document.querySelectorAll('.item-card').forEach(c => c.classList.remove('selected'));
                 card.classList.add('selected');
                 selectedItem = card.dataset.item;
-                selectedEmoji = card.dataset.emoji;
-                
                 el.actionButton.disabled = false;
                 el.buttonText.textContent = 'Bring It To Me';
             });
         });
 
-        // Action button click
         el.actionButton.addEventListener('click', async () => {
             if (!selectedItem || currentStatus !== 'idle') return;
-
-            try {
-                orderTimestamps = {
-                    sent: new Date()
-                };
-
-                await sessionRef.update({
-                    request: true,
-                    selected_item: selectedItem,
-                    status: 'sent',
-                    timestamp: Date.now(),
-                    order_sent_time: Date.now()
-                });
-
-                updateUI('sent');
-            } catch (error) {
-                console.error('Error sending request:', error);
-                alert('Failed to send order. Please try again.');
-            }
+            orderTimestamps = { sent: new Date() };
+            await sessionRef.update({ request: true, selected_item: selectedItem, status: 'sent', timestamp: Date.now() });
+            updateUI('sent');
         });
 
-        // Cancel button click
         el.cancelButton.addEventListener('click', async () => {
-            if (confirm('Are you sure you want to cancel your order?')) {
-                try {
-                    await sessionRef.update({
-                        request: false,
-                        status: 'idle',
-                        selected_item: '',
-                        timestamp: Date.now()
-                    });
-                    
-                    resetUI();
-                } catch (error) {
-                    console.error('Error canceling:', error);
-                }
+            if (confirm('Cancel your order?')) {
+                await sessionRef.update({ request: false, status: 'idle', selected_item: '', timestamp: Date.now() });
+                resetUI();
             }
         });
 
-        // New order button click
         el.newOrderButton.addEventListener('click', async () => {
-            try {
-                await sessionRef.update({
-                    request: false,
-                    status: 'idle',
-                    selected_item: '',
-                    distance: 0,
-                    timestamp: Date.now()
-                });
-            } catch (error) {
-                console.error('Error resetting:', error);
-            }
+            await sessionRef.update({ request: false, status: 'idle', selected_item: '', distance: 0, timestamp: Date.now() });
             resetUI();
         });
 
-        // Listen for real-time updates from Firebase
         sessionRef.on('value', (snapshot) => {
             const data = snapshot.val();
             if (!data) return;
-
             el.connectionDot.classList.remove('disconnected');
             el.connectionText.textContent = 'Connected';
-
-            const status = data.status || 'idle';
-            const distance = data.distance || 0;
-
-            // Store initial distance when moving starts
-            if (status === 'moving' && currentStatus !== 'moving') {
-                initialDistance = distance > 0 ? distance : 5;
-            }
-
-            // Track timestamps
-            if (status === 'accepted' && !orderTimestamps.accepted) {
-                orderTimestamps.accepted = new Date();
-            }
-            if (status === 'moving' && !orderTimestamps.moving) {
-                orderTimestamps.moving = new Date();
-            }
-            if (status === 'arrived' && !orderTimestamps.arrived) {
-                orderTimestamps.arrived = new Date();
-            }
-
+            const status = data.status || 'idle', distance = data.distance || 0;
+            if (status === 'moving' && currentStatus !== 'moving') initialDistance = distance > 0 ? distance : 5;
+            if (status === 'accepted' && !orderTimestamps.accepted) orderTimestamps.accepted = new Date();
+            if (status === 'moving' && !orderTimestamps.moving) orderTimestamps.moving = new Date();
+            if (status === 'arrived' && !orderTimestamps.arrived) orderTimestamps.arrived = new Date();
             currentStatus = status;
             updateUI(status, distance, data.selected_item);
         });
 
-        // Handle connection state
-        const connectedRef = database.ref('.info/connected');
-        connectedRef.on('value', (snapshot) => {
-            if (snapshot.val() === true) {
-                el.connectionDot.classList.remove('disconnected');
-                el.connectionText.textContent = 'Connected';
-            } else {
-                el.connectionDot.classList.add('disconnected');
-                el.connectionText.textContent = 'Reconnecting...';
-            }
+        database.ref('.info/connected').on('value', (snap) => {
+            if (snap.val()) { el.connectionDot.classList.remove('disconnected'); el.connectionText.textContent = 'Connected'; }
+            else { el.connectionDot.classList.add('disconnected'); el.connectionText.textContent = 'Reconnecting...'; }
         });
 
-        // Update UI based on status
         function updateUI(status, distance = 0, item = selectedItem) {
-            // Reset classes
             el.statusCard.className = 'status-card';
             el.statusIcon.className = 'status-icon';
             el.distanceDisplay.classList.remove('visible');
@@ -1171,14 +397,10 @@
             el.orderTimeline.classList.remove('visible');
             el.arrivedSection.classList.remove('visible');
             el.itemsSection.classList.remove('hidden');
-            el.actionsContainer.classList.remove('hidden');
             el.cancelButton.classList.add('hidden');
             el.newOrderButton.classList.add('hidden');
             el.actionButton.classList.remove('hidden');
-
-            // Reset timeline
-            [el.timelineOrderSent, el.timelineAccepted, el.timelineOnTheWay, el.timelineDelivered]
-                .forEach(t => t.classList.remove('active', 'completed'));
+            [el.tlSent, el.tlAccepted, el.tlMoving, el.tlDelivered].forEach(t => t.classList.remove('active', 'completed'));
 
             const itemName = item ? item.charAt(0).toUpperCase() + item.slice(1) : 'item';
             const emoji = item ? itemEmojis[item] : '📦';
@@ -1190,97 +412,78 @@
                     el.statusDetail.textContent = 'Select an item below to get started';
                     el.actionButton.disabled = !selectedItem;
                     el.buttonText.textContent = selectedItem ? 'Bring It To Me' : 'Select an item';
-                    enableItemSelection(true);
+                    enableItems(true);
                     break;
-
                 case 'sent':
-                    el.statusCard.classList.add('sent');
-                    el.statusIcon.classList.add('sent');
+                    el.statusCard.classList.add('sent'); el.statusIcon.classList.add('sent');
                     document.getElementById('statusSvg').innerHTML = icons.sent;
                     el.statusTitle.innerHTML = 'Order Sent <span class="status-badge pending">Pending</span>';
                     el.statusDetail.innerHTML = `Waiting for approval • <span class="item-name">${emoji} ${itemName}</span>`;
                     el.orderTimeline.classList.add('visible');
-                    el.timelineOrderSent.classList.add('active');
-                    el.timeOrderSent.textContent = orderTimestamps.sent ? formatTime(orderTimestamps.sent) : 'Just now';
+                    el.tlSent.classList.add('active');
+                    el.timeSent.textContent = orderTimestamps.sent ? formatTime(orderTimestamps.sent) : 'Just now';
                     el.timeAccepted.textContent = 'Waiting for approval...';
                     el.itemsSection.classList.add('hidden');
                     el.actionButton.classList.add('hidden');
                     el.cancelButton.classList.remove('hidden');
-                    enableItemSelection(false);
+                    enableItems(false);
                     break;
-
                 case 'accepted':
-                    el.statusCard.classList.add('accepted');
-                    el.statusIcon.classList.add('accepted');
+                    el.statusCard.classList.add('accepted'); el.statusIcon.classList.add('accepted');
                     document.getElementById('statusSvg').innerHTML = icons.accepted;
                     el.statusTitle.innerHTML = 'Order Accepted <span class="status-badge approved">Approved</span>';
                     el.statusDetail.innerHTML = `Preparing your order • <span class="item-name">${emoji} ${itemName}</span>`;
                     el.orderTimeline.classList.add('visible');
-                    el.timelineOrderSent.classList.add('completed');
-                    el.timelineAccepted.classList.add('active');
-                    el.timeOrderSent.textContent = orderTimestamps.sent ? formatTime(orderTimestamps.sent) : '--';
+                    el.tlSent.classList.add('completed'); el.tlAccepted.classList.add('active');
+                    el.timeSent.textContent = orderTimestamps.sent ? formatTime(orderTimestamps.sent) : '--';
                     el.timeAccepted.textContent = orderTimestamps.accepted ? formatTime(orderTimestamps.accepted) : 'Just now';
                     el.itemsSection.classList.add('hidden');
                     el.actionButton.classList.add('hidden');
                     el.cancelButton.classList.remove('hidden');
-                    enableItemSelection(false);
+                    enableItems(false);
                     break;
-
                 case 'planning':
-                    el.statusCard.classList.add('planning');
-                    el.statusIcon.classList.add('planning');
+                    el.statusCard.classList.add('planning'); el.statusIcon.classList.add('planning');
                     document.getElementById('statusSvg').innerHTML = icons.planning;
                     el.statusTitle.textContent = 'Planning Route';
                     el.statusDetail.innerHTML = `Finding the best path • <span class="item-name">${emoji} ${itemName}</span>`;
                     el.orderTimeline.classList.add('visible');
-                    el.timelineOrderSent.classList.add('completed');
-                    el.timelineAccepted.classList.add('completed');
-                    el.timelineOnTheWay.classList.add('active');
-                    el.timeOnTheWay.textContent = 'Calculating...';
+                    el.tlSent.classList.add('completed'); el.tlAccepted.classList.add('completed'); el.tlMoving.classList.add('active');
+                    el.timeMoving.textContent = 'Calculating...';
                     el.itemsSection.classList.add('hidden');
                     el.actionButton.classList.add('hidden');
                     el.cancelButton.classList.remove('hidden');
-                    enableItemSelection(false);
+                    enableItems(false);
                     break;
-
                 case 'moving':
-                    el.statusCard.classList.add('moving');
-                    el.statusIcon.classList.add('moving');
+                    el.statusCard.classList.add('moving'); el.statusIcon.classList.add('moving');
                     document.getElementById('statusSvg').innerHTML = icons.moving;
                     el.statusTitle.textContent = 'Robot On The Way';
                     el.statusDetail.innerHTML = `Bringing your <span class="item-name">${emoji} ${itemName}</span>`;
                     el.distanceDisplay.classList.add('visible');
                     el.distanceValue.textContent = distance.toFixed(1);
                     el.orderTimeline.classList.add('visible');
-                    el.timelineOrderSent.classList.add('completed');
-                    el.timelineAccepted.classList.add('completed');
-                    el.timelineOnTheWay.classList.add('active');
-                    el.timeOnTheWay.textContent = orderTimestamps.moving ? formatTime(orderTimestamps.moving) : 'Now';
+                    el.tlSent.classList.add('completed'); el.tlAccepted.classList.add('completed'); el.tlMoving.classList.add('active');
+                    el.timeMoving.textContent = orderTimestamps.moving ? formatTime(orderTimestamps.moving) : 'Now';
                     el.itemsSection.classList.add('hidden');
                     el.actionButton.classList.add('hidden');
                     el.cancelButton.classList.remove('hidden');
-                    enableItemSelection(false);
-                    
-                    // Update progress
+                    enableItems(false);
                     if (initialDistance > 0) {
                         el.progressContainer.classList.add('visible');
                         const progress = Math.max(0, Math.min(100, ((initialDistance - distance) / initialDistance) * 100));
-                        el.progressFill.style.width = `${progress}%`;
-                        el.progressPercent.textContent = `${Math.round(progress)}%`;
+                        el.progressFill.style.width = progress + '%';
+                        el.progressPercent.textContent = Math.round(progress) + '%';
                     }
                     break;
-
                 case 'arrived':
-                    el.statusCard.classList.add('arrived');
-                    el.statusIcon.classList.add('arrived');
+                    el.statusCard.classList.add('arrived'); el.statusIcon.classList.add('arrived');
                     document.getElementById('statusSvg').innerHTML = icons.arrived;
                     el.statusTitle.textContent = 'Delivered!';
                     el.statusDetail.innerHTML = `Your <span class="item-name">${emoji} ${itemName}</span> has arrived`;
                     el.orderTimeline.classList.add('visible');
-                    el.timelineOrderSent.classList.add('completed');
-                    el.timelineAccepted.classList.add('completed');
-                    el.timelineOnTheWay.classList.add('completed');
-                    el.timelineDelivered.classList.add('active');
+                    el.tlSent.classList.add('completed'); el.tlAccepted.classList.add('completed');
+                    el.tlMoving.classList.add('completed'); el.tlDelivered.classList.add('active');
                     el.timeDelivered.textContent = orderTimestamps.arrived ? formatTime(orderTimestamps.arrived) : 'Now';
                     el.arrivedSection.classList.add('visible');
                     el.arrivedEmoji.textContent = emoji;
@@ -1289,9 +492,8 @@
                     el.actionButton.classList.add('hidden');
                     el.cancelButton.classList.add('hidden');
                     el.newOrderButton.classList.remove('hidden');
-                    enableItemSelection(false);
+                    enableItems(false);
                     break;
-
                 case 'no_person':
                     el.statusIcon.classList.add('sent');
                     document.getElementById('statusSvg').innerHTML = icons.noPerson;
@@ -1300,44 +502,23 @@
                     el.itemsSection.classList.add('hidden');
                     el.actionButton.classList.add('hidden');
                     el.cancelButton.classList.remove('hidden');
-                    enableItemSelection(false);
-                    break;
-
-                case 'rejected':
-                    el.statusTitle.textContent = 'Order Declined';
-                    el.statusDetail.textContent = 'Sorry, your order could not be fulfilled';
-                    el.orderTimeline.classList.add('visible');
-                    el.timelineOrderSent.classList.add('completed');
-                    el.itemsSection.classList.remove('hidden');
-                    el.actionButton.classList.remove('hidden');
-                    el.actionButton.disabled = false;
-                    el.buttonText.textContent = 'Try Again';
-                    enableItemSelection(true);
+                    enableItems(false);
                     break;
             }
         }
 
-        function enableItemSelection(enabled) {
-            document.querySelectorAll('.item-card').forEach(card => {
-                if (enabled) {
-                    card.classList.remove('disabled');
-                } else {
-                    card.classList.add('disabled');
-                }
+        function enableItems(enabled) {
+            document.querySelectorAll('.item-card').forEach(c => {
+                if (enabled) c.classList.remove('disabled'); else c.classList.add('disabled');
             });
         }
 
         function resetUI() {
-            selectedItem = null;
-            selectedEmoji = null;
-            currentStatus = 'idle';
-            initialDistance = 0;
-            orderTimestamps = {};
+            selectedItem = null; currentStatus = 'idle'; initialDistance = 0; orderTimestamps = {};
             document.querySelectorAll('.item-card').forEach(c => c.classList.remove('selected'));
             updateUI('idle');
         }
 
-        // Initialize
         updateUI('idle');
     </script>
 </body>
