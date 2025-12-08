@@ -178,6 +178,13 @@
         }
         .connection-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
         .connection-dot.disconnected { background: var(--error); }
+        .status-separator { margin: 0 8px; color: var(--text-muted); }
+        .reset-link {
+            background: none; border: none; color: var(--text-muted);
+            font-size: 11px; cursor: pointer; text-decoration: underline;
+            transition: color 0.2s ease;
+        }
+        .reset-link:hover { color: var(--error); }
         footer { text-align: center; padding: 12px 20px 20px; color: var(--text-muted); font-size: 11px; }
         footer a { color: var(--accent-light); text-decoration: none; }
         .hidden { display: none !important; }
@@ -271,6 +278,8 @@
         <div class="connection-status">
             <div class="connection-dot" id="connectionDot"></div>
             <span id="connectionText">Connected</span>
+            <span class="status-separator">•</span>
+            <button class="reset-link" id="resetButton">Reset</button>
         </div>
         <footer>Powered by <a href="#">OTrymbak</a> • Sensorless Robotics</footer>
     </div>
@@ -318,6 +327,7 @@
             newOrderButton: document.getElementById('newOrderButton'),
             connectionDot: document.getElementById('connectionDot'),
             connectionText: document.getElementById('connectionText'),
+            resetButton: document.getElementById('resetButton'),
             tlSent: document.getElementById('tlSent'),
             tlAccepted: document.getElementById('tlAccepted'),
             tlMoving: document.getElementById('tlMoving'),
@@ -368,6 +378,19 @@
         el.newOrderButton.addEventListener('click', async () => {
             await sessionRef.update({ request: false, status: 'idle', selected_item: '', distance: 0, timestamp: Date.now() });
             resetUI();
+        });
+
+        el.resetButton.addEventListener('click', async () => {
+            if (confirm('Reset the system? This will cancel any active order.')) {
+                await sessionRef.set({
+                    request: false,
+                    status: 'idle',
+                    selected_item: '',
+                    distance: 0,
+                    timestamp: Date.now()
+                });
+                resetUI();
+            }
         });
 
         sessionRef.on('value', (snapshot) => {
